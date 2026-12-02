@@ -1,0 +1,11 @@
+title: Tanya Singh
+description: Analytics, information systems and the people who use them.
+url: "https://tanya221998.github.io"
+baseurl: "/tanyasportfolio.github.io"
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+  - DESIGN.md
+  - EDITING.md
