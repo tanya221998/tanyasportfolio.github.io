@@ -5,6 +5,7 @@ baseurl: "/tanyasportfolio.github.io"
 markdown: kramdown
 kramdown:
   input: GFM
+  auto_ids: false
 exclude:
   - README.md
   - DESIGN.md
