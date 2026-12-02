@@ -1,7 +1,7 @@
 name: Check portfolio build
 on:
   push:
-    branches: [main, portfolio-draft]
+    branches: [main, 'portfolio-*']
 permissions:
   contents: read
 jobs:
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build with GitHub Pages Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
