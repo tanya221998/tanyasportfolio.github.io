@@ -128,9 +128,9 @@ certification and higher education. The industries have changed, but my approach
 has stayed consistent: learn the system, understand the people and build something
 useful.
 
-I studied applied chemistry before pursuing business analytics at Duke’s Fuqua
-School of Business. That path is part of why I enjoy unfamiliar problems:
-understanding a domain is as important to me as choosing a tool.
+My training in business analytics at Duke’s Fuqua School of Business strengthened
+my interest in understanding unfamiliar problems. Understanding a domain is as
+important to me as choosing a tool.
 
 ### How I work
 
@@ -141,3 +141,4 @@ respond to the work people actually need to do.
 I’m particularly interested in the space between producing information and
 using it: how people participate in system design, what makes analytics relevant
 to their work and how organizations respond to feedback.
+
