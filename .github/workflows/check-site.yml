@@ -19,6 +19,8 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Make generated output writable
+        run: sudo chown -R "$(id -u):$(id -g)" _site
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
