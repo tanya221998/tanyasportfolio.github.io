@@ -6,29 +6,26 @@ headline: Understanding people.<br>Making data useful.
 intro: I’m Tanya, a Duke Fuqua graduate. I build dashboards, surveys and operational tools—and ask how they can better support the people using them.
 featured:
   - number: "01"
-    organization: Duke University
-    title: Making event information easier to work with
-    description: A calendar-fed Power BI dashboard for shared visibility of school events.
-    tags: Power BI · Power Query · Operational analytics
-    question: How does shared information shape coordination across teams?
+    organization: Duke Law School
+    title: From event listings to an operational view
+    description: A five-day Power BI board that brings event schedules, locations and priority levels into one view.
+    tags: Power BI · Dashboard design · Operational reporting
+    question: How can the presentation of event information support day-to-day coordination?
     body: |
-      ### The setting
-      School events involve several departments, each with information needs.
-      My work focused on making event information available in a shared operational view.
+      ### The project
+      I developed an Events Management Board for Duke Law School in Power BI,
+      organizing event information into five date columns and a consistent card layout.
 
-      ### My contribution
-      I imported calendar-feed data into Power BI using Power Query / M and
-      developed an events management dashboard for school-wide use.
+      ### The design
+      Each card brings together the event title, time, location and priority tier.
+      Written tier labels accompany colored card edges, while explicit empty states
+      communicate days without scheduled events.
 
-      ### The related work
-      I also built an in-house events survey using Qualtrics and JavaScript
-      to support information collection and communication. The dashboard and
-      survey are related examples of my event-management work; this summary
-      does not claim an automated connection between them.
+      ### The portfolio demonstration
+      The illustration uses fictional event data and the portfolio’s colors to
+      demonstrate a populated view of the existing board.
 
-      ### The question I’m taking forward
-      What makes a shared information system useful to teams with different roles?
-      This is a developing research interest, rather than a finding from the project.
+      [Read the full case study ↗](duke-events.html)
   - number: "02"
     organization: SQFI
     title: Relevant information, with the right boundaries
