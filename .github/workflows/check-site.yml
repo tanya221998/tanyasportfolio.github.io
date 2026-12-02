@@ -1,0 +1,44 @@
+name: Check portfolio build
+on:
+  push:
+    branches: [main, portfolio-draft]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build with GitHub Pages Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify generated page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          text = Path("_site/index.html").read_text()
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids, self.links, self.details = [], [], 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if "id" in a:
+                      self.ids.append(a["id"])
+                  if tag == "a" and a.get("href", "").startswith("#"):
+                      self.links.append(a["href"][1:])
+                  if tag == "details":
+                      self.details += 1
+          page = Page()
+          page.feed(text)
+          assert "{{" not in text and "{%" not in text, "Unrendered Liquid"
+          assert page.details == 3, "Missing featured projects"
+          assert len(page.ids) == len(set(page.ids)), "Duplicate section IDs"
+          assert set(page.links) <= set(page.ids), "Broken section links"
+          assert all(s in text for s in ["Clinical-collaboration capstone", "How I work", "Questions I’m exploring"])
+          print("Production Jekyll output and navigation checks passed.")
+          PY
