@@ -28,6 +28,9 @@ header{border-bottom:0}.nav{min-height:76px}.brand{font-weight:500}.hero-wrap{ba
 
 .visual-research{padding:72px 0;border-top:1px solid var(--line,#d8dedb)}.visual-essay{display:grid;grid-template-columns:1.1fr 1fr;gap:38px;align-items:center;margin-top:30px}.visual-essay + .visual-essay{margin-top:64px;padding-top:64px;border-top:1px solid var(--line)}.visual-essay .essay-image{display:block;border:1px solid #d6dcd4;background:#f7f5ef;padding:10px;border-radius:4px}.visual-essay img{display:block;width:100%;height:auto}.visual-essay h3{font-family:Georgia,serif;font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:12px 0 18px}.visual-essay p{font-size:15px;line-height:1.75}.visual-essay .eyebrow{font-size:10px}.essay-scope{color:#526368;font-size:12px!important}.essay-links{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:20px}.essay-links>a:not(.button){font-size:12px}@media(max-width:760px){.visual-essay{grid-template-columns:1fr;gap:24px}.visual-research{padding:45px 0}.visual-essay h3{font-size:26px}}
 .project-art img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;border:1px solid var(--line);border-radius:3px}
+
+/* Developing research: editable questions and proposed study designs. */
+.research .research-intro{max-width:850px;margin-bottom:22px}.research-status{border-left:2px solid var(--cool);padding:4px 0 4px 16px;margin:0 0 30px}.research-status span{font-size:.67rem;letter-spacing:.07em;color:var(--cool);font-weight:650}.research-status p{font-size:.78rem;color:var(--muted);margin:5px 0 0}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.research-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:28px;display:flex;flex-direction:column}.research-lens{display:flex;align-items:baseline;gap:12px;font-size:.64rem;color:var(--cool);letter-spacing:.02em;line-height:1.6;margin-bottom:18px}.research-num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0;color:var(--muted)}.research-card h3{font:400 1.6rem/1.18 var(--serif);letter-spacing:-.025em;margin:0 0 17px}.research-card .research-question{font-size:.94rem;line-height:1.6;color:var(--ink);font-weight:550;margin-bottom:16px}.research-motivation{font-size:.83rem;color:var(--muted);line-height:1.75;margin-bottom:22px}.research-plan{margin:0 0 20px;border-top:1px solid var(--line);padding-top:18px}.research-plan div+div{margin-top:16px}.research-plan dt{font-size:.61rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--cool);margin-bottom:6px}.research-plan dd{font-size:.79rem;line-height:1.75;color:var(--muted);margin:0}.research-distinction{font-size:.75rem;line-height:1.7;color:var(--muted);margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line)}.research-connection{margin-top:28px;padding:23px 0 0;border-top:1px solid var(--line);max-width:900px}.research-connection h3{font:400 1.35rem var(--serif);letter-spacing:-.02em;margin:0 0 10px}.research-connection p{color:var(--muted);font-size:.88rem;margin:0;line-height:1.8}@media(max-width:760px){.research-grid{grid-template-columns:1fr}.research-card{padding:24px}.research-card h3{font-size:1.5rem}.research-lens{font-size:.62rem}}@media print{.research-grid{display:block}.research-card{break-inside:avoid;margin-bottom:20px}}
 </style>
 </head>
 <body>
@@ -216,10 +219,29 @@ header{border-bottom:0}.nav{min-height:76px}.brand{font-weight:500}.hero-wrap{ba
 <section id="archive" aria-labelledby="archive-title"><div class="section-head"><div><p class="eyebrow">The full collection</p><h2 id="archive-title">A wider body of work</h2></div><p>Projects and explorations across research, education and organizational systems.</p></div><div class="archive">{% for group in page.archive %}<article><h3>{{ group.organization | escape }}</h3><span class="focus">{{ group.focus | escape }}</span><ul>{% for project in group.projects %}<li>{{ project | escape }}</li>{% endfor %}</ul></article>{% endfor %}</div></section>
 <section id="about" aria-labelledby="about-title" class="about"><div><p class="eyebrow">My story</p><h2 id="about-title">Different domains.<br>A consistent curiosity.</h2><ol class="journey" aria-label="My academic and professional interests"><li>Research &amp; discovery<small>Learning how systems work</small></li><li>Business analytics<small>Learning from data</small></li><li>Information systems<small>Understanding their use</small></li></ol></div><div class="prose">{{ content }}</div></section>
 </div>
-<div class="research-wrap"><section id="research" aria-labelledby="research-title" class="shell research"><p class="eyebrow">Questions I’m exploring</p><h2 id="research-title">From building systems<br>to understanding their use.</h2><p class="research-intro">My developing research interests connect information systems, analytics and organizations—particularly employee participation, trust and the use of information in decisions. These are questions I hope to investigate, rather than findings I claim to have established.</p><ol class="questions">{% for question in page.questions %}<li>{{ question | escape }}</li>{% endfor %}</ol></section></div>
+<div class="research-wrap"><section id="research" aria-labelledby="research-title" class="shell research">
+<p class="eyebrow">Questions I’m exploring</p>
+<h2 id="research-title">{{ page.research.title | escape }}</h2>
+<p class="research-intro">{{ page.research.intro | escape }}</p>
+<div class="research-status"><span>{{ page.research.status | escape }}</span><p>{{ page.research.scope | escape }}</p></div>
+<div class="research-grid">
+{% for theme in page.research.themes %}
+<article class="research-card" aria-labelledby="research-theme-{{ theme.number }}">
+<p class="research-lens"><span class="research-num">{{ theme.number | escape }}</span>{{ theme.lens | escape }}</p>
+<h3 id="research-theme-{{ theme.number }}">{{ theme.title | escape }}</h3>
+<p class="research-question">{{ theme.question | escape }}</p>
+<p class="research-motivation">{{ theme.motivation | escape }}</p>
+<dl class="research-plan"><div><dt>Potential approach</dt><dd>{{ theme.approach | escape }}</dd></div><div><dt>What I would measure</dt><dd>{{ theme.measures | escape }}</dd></div></dl>
+<p class="research-distinction">{{ theme.distinction | escape }}</p>
+</article>
+{% endfor %}
+</div>
+<div class="research-connection"><h3>What connects these questions</h3><p>{{ page.research.connection | escape }}</p></div>
+</section></div>
 <div class="shell"><section id="contact" aria-labelledby="contact-title" class="contact"><div><p class="eyebrow">Let’s talk</p><h2 id="contact-title">Let’s compare questions.</h2><p>I welcome conversations about organizational analytics, information systems and the people who use them.</p></div><a class="button" href="https://github.com/tanya221998">Find me on GitHub <span aria-hidden="true">↗</span></a></section></div>
 </main><footer><div class="shell footer"><span>© {{ 'now' | date: '%Y' }} Tanya Singh</span><span>Analytics · Systems · People</span><a href="#main">Back to top ↑</a></div></footer>
 <script defer src="{{ '/assets/app.js' | relative_url }}"></script>
 </body>
 </html>
+
 
