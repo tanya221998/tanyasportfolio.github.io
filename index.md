@@ -114,10 +114,74 @@ archive:
     focus: Applied analytics
     projects:
       - Clinical-collaboration capstone
-questions:
-  - How does employee involvement in the design of organizational analytics influence trust and use?
-  - How does transparency about a metric’s source and definition affect willingness to use it?
-  - When does collecting user feedback lead to meaningful changes in organizational workflows?
+research:
+  title: When easier is not always better.
+  intro: >-
+    My developing research interests connect information systems, human judgment
+    and learning. I want to understand when reducing effort helps people use
+    technology well, and when a pause, a question or a different form of guidance
+    supports a better outcome.
+  status: Research in development · Literature review and study design
+  scope: These are research questions and proposed studies, not completed empirical findings.
+  themes:
+    - number: "01"
+      title: Efficiency and decision quality
+      lens: Interface design · Cognitive effort · Human–AI interaction
+      question: When does a faster, easier interaction improve decisions—and when does it remove useful deliberation?
+      motivation: >-
+        I’m interested in the distinction between finishing an interaction and
+        understanding the information behind a choice. Decision-support tools
+        and AI-assisted workflows offer settings for examining that distinction.
+      approach: >-
+        Compare a streamlined decision task with the same task containing a brief,
+        task-relevant checkpoint, holding the information available to users constant.
+      measures: Decision accuracy and quality, confidence calibration, completion time and abandonment.
+      distinction: A slower interaction would need to produce a meaningful benefit, not simply more effort.
+    - number: "02"
+      title: Help-seeking and acknowledged uncertainty
+      lens: Learning technologies · Metacognition · Access to assistance
+      question: Does explicitly allowing learners to acknowledge uncertainty change help-seeking and later independent performance?
+      motivation: >-
+        A learner may know they need help without being able to explain where
+        they are stuck. I’m developing a study of how a reflection requirement
+        and alternative routes to assistance affect that moment.
+      approach: >-
+        Compare a required written response, a neutral “Skip and show hint”
+        option, and “I can’t tell yet—show hint,” while delivering the same
+        prewritten hint for a given error state.
+      measures: Unresolved departures from a help request, subsequent attempts and delayed unaided transfer.
+      distinction: The neutral bypass tests whether any difference comes from acknowledging uncertainty or simply reducing the effort needed to get help.
+    - number: "03"
+      title: Continued use after technology failures
+      lens: Post-adoptive use · Trust · Recovery and support
+      question: How do early failures and the experience of recovery shape whether people return to a technology?
+      motivation: >-
+        My work with classroom technology motivates questions about what happens
+        after a tool is introduced: whether people keep using it, work around it,
+        seek help or stop relying on it.
+      approach: >-
+        Develop an observational study of support experiences and subsequent use,
+        followed by a possible experiment varying recovery guidance. Distinguish
+        actual reliability, perceived reliability and prior experience.
+      measures: Subsequent use, help-seeking, confidence and independent recovery on later tasks.
+      distinction: An association between early failures and later avoidance would not, by itself, establish causation.
+    - number: "04"
+      title: Meaningful consent and organizational priorities
+      lens: Privacy governance · Organizational adoption · Measurement
+      question: How do governance practices and performance priorities influence the adoption of consent mechanisms that support understanding?
+      motivation: >-
+        I’m interested in how organizations define successful consent, what they
+        measure, and how those choices influence the interfaces people encounter.
+      approach: >-
+        Begin with interviews and analysis of consent-design practices and success
+        measures, then develop a focused interface comparison examining
+        comprehension and decision burden.
+      measures: Comprehension, alignment with stated preferences, decision burden and organizational definitions of success.
+      distinction: A completed consent interaction and an informed choice need to be measured separately.
+  connection: >-
+    Across these ideas, I want to distinguish task completion, genuine understanding
+    and the ability to act independently later. Questions about participation,
+    trust and the usefulness of organizational analytics remain part of that agenda.
 ---
 
 My career has taken me across nuclear research, educational technology, food
@@ -135,7 +199,9 @@ I start by asking what is happening, who is affected and what the constraints ar
 From there, I investigate the domain, clarify requirements and develop tools that
 respond to the work people actually need to do.
 
-I’m particularly interested in the space between producing information and
-using it: how people participate in system design, what makes analytics relevant
-to their work and how organizations respond to feedback.
+I’m particularly interested in what happens after a system becomes available:
+how people decide whether to rely on it, how interface guidance shapes learning
+and judgment, and what happens after a failure. My developing research questions
+connect these everyday experiences to information systems and organizational decisions.
+
 
