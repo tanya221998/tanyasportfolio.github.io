@@ -17,7 +17,8 @@ function ProjectExplorer({projects}){
 }
 function MagneticField(){
  const canvasRef=useRef(null);
- const [paused,setPaused]=useState(false);
+ const [paused,setPaused]=useState(()=>{try{return localStorage.getItem('portfolio-motion-paused')==='true';}catch{return false;}});
+ useEffect(()=>{try{localStorage.setItem('portfolio-motion-paused',String(paused));}catch{}},[paused]);
  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  useEffect(()=>{
   const query=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,7 +35,7 @@ function MagneticField(){
   let ripples=[];
   let width=0,height=0,ratio=1,frame=0,last=0,elapsed=0,visible=true,disposed=false,nodes=[];
   function redistribute(){
-   width=window.innerWidth;height=window.innerHeight;
+   width=hero.clientWidth;height=hero.clientHeight;
    ratio=Math.min(window.devicePixelRatio||1,3);
    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
    ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -82,16 +83,19 @@ function MagneticField(){
   }
   function move(event){
    if(event.pointerType==='touch'||coarse.matches||paused||reduced)return;
-   const distance=Math.hypot(event.clientX-cursor.x,event.clientY-cursor.y);
+   const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+   if(x<0||y<0||x>width||y>height)return;
+   const distance=Math.hypot(x-cursor.x,y-cursor.y);
    if((!cursor.active||distance>12)&&elapsed-cursor.lastEmission>45){
-    ripples.push({x:event.clientX,y:event.clientY,time:elapsed});
+    ripples.push({x,y,time:elapsed});
     if(ripples.length>12)ripples.shift();
-    cursor.lastEmission=elapsed;cursor.x=event.clientX;cursor.y=event.clientY;
+    cursor.lastEmission=elapsed;cursor.x=x;cursor.y=y;
    }
    cursor.active=true;
   }
   function leave(event){if(event?.relatedTarget)return;cursor.active=false;}
   function resize(){redistribute();sync();}
+  const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(hero);
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();});
   observer.observe(hero);
   window.addEventListener('pointermove',move,{passive:true});
@@ -102,13 +106,13 @@ function MagneticField(){
   coarse.addEventListener('change',leave);
   redistribute();sync();
   return()=>{
-   disposed=true;cancelAnimationFrame(frame);observer.disconnect();
+   disposed=true;cancelAnimationFrame(frame);observer.disconnect();sizeObserver.disconnect();
    window.removeEventListener('pointermove',move);window.removeEventListener('pointerout',leave);
    window.removeEventListener('blur',leave);window.removeEventListener('resize',resize);
    document.removeEventListener('visibilitychange',sync);coarse.removeEventListener('change',leave);
   };
  },[paused,reduced]);
- return <><canvas className="network-canvas" ref={canvasRef} aria-hidden="true"/>{!reduced&&<button className="motion-toggle" type="button" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>{paused?'Resume background motion':'Pause background motion'}</button>}</>;
+ return <><canvas className="network-canvas" ref={canvasRef} aria-hidden="true"/>{!reduced&&<button className="motion-toggle" type="button" aria-describedby="motion-state" onClick={()=>setPaused(value=>!value)}>{paused?'Resume background motion':'Pause background motion'}</button>}<span className="sr-only" id="motion-state" role="status">{reduced?'Background motion is off because reduced motion is enabled.':paused?'Background motion paused.':'Background motion running.'}</span></>;
 }
 
 // Read curated, server-rendered portfolio content. Never fetch private project data.
@@ -119,6 +123,7 @@ if(grid){
 }
 const originalNetwork=document.querySelector('.network');
 if(originalNetwork){const host=document.createElement('div');host.className='network-mount';host.setAttribute('data-renderer','react-d3');originalNetwork.replaceWith(host);createRoot(host).render(<MagneticField/>);}
+
 
 
 
