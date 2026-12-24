@@ -77,6 +77,9 @@ jobs:
           duke = Path("_site/duke-events.html").read_text()
           assert "IBM Plex Sans" in duke and "#0d1117" in duke, "Case-study theme mismatch"
           assert "SQFI" not in text and "BYJU" not in text, "Retired project returned"
+          assert not re.search(r'<p class="card-meta">(?:Working draft|Research direction)', text), "Removed status labels returned"
+          assert 'id="main" tabindex="-1"' in text and 'id="main" tabindex="-1"' in duke
+          assert 'aria-label="Read project: ' in text, "Accessible link names must include visible text"
           assert not re.search(r'<span class="section-index">|<span>0[1-9]</span>', text), "Decorative numbering returned"
           assert not re.search(r'>0[1-9] / |<span class="num">', duke), "Case-study numbering returned"
           print("Production Jekyll output and navigation checks passed.")
@@ -88,6 +91,19 @@ jobs:
           test -s _site/assets/app.js
           rm -rf _site/frontend
           rm -f _site/package.json
+      - name: Install accessibility test dependencies
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Audit WCAG rules, keyboard access and reflow
+        run: node .github/scripts/accessibility.mjs
+      - name: Upload accessibility results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-results
+          path: accessibility-results/
+          if-no-files-found: ignore
       - name: Upload website
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
@@ -107,6 +123,7 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
 
 
 
