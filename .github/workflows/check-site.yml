@@ -55,7 +55,7 @@ jobs:
           page = Page()
           page.feed(text)
           assert "{{" not in text and "{%" not in text, "Unrendered Liquid"
-          assert page.details == 3, "Missing featured projects"
+          assert page.details == 1, "Only the Duke project should be visible"
           assert len(page.ids) == len(set(page.ids)), "Duplicate section IDs"
           assert set(page.links) <= set(page.ids), "Broken section links"
           assert all(s in text for s in ["LEARNING.", "UNLEARNING.", "RELEARNING.", "Research progress", "Analytical work", "How I work"])
@@ -76,6 +76,9 @@ jobs:
               assert "{{" not in document and "{%" not in document
           duke = Path("_site/duke-events.html").read_text()
           assert "IBM Plex Sans" in duke and "#0d1117" in duke, "Case-study theme mismatch"
+          assert "SQFI" not in text and "BYJU" not in text, "Retired project returned"
+          assert not re.search(r'<span class="section-index">|<span>0[1-9]</span>', text), "Decorative numbering returned"
+          assert not re.search(r'>0[1-9] / |<span class="num">', duke), "Case-study numbering returned"
           print("Production Jekyll output and navigation checks passed.")
           PY
 
@@ -104,6 +107,7 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
 
 
 
