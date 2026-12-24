@@ -18,7 +18,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(done=>server.listen(4173,'127.0.0.1',done));
 const origin='http://127.0.0.1:4173'+base;
 const axe=await readFile('node_modules/axe-core/axe.min.js','utf8');
-const routes=['/','/duke-events.html',...['classroom-av','ai-error-costs','decision-quality','help-seeking','technology-recovery','meaningful-consent'].map(s=>'/research/'+s+'.html')];
+const routes=['/','/duke-events.html','/sitemap.html',...['classroom-av','ai-error-costs','decision-quality','help-seeking','technology-recovery','meaningful-consent'].map(s=>'/research/'+s+'.html')];
 const browser=await chromium.launch();
 const report={standard:'WCAG 2.2 A/AA automated rules, plus selected manual-equivalent checks',pages:[],checks:[],limitations:['Automated results do not establish full WCAG conformance.','Screen-reader task testing and separate linked interactive applications require additional review.']};
 let failures=[];
@@ -45,6 +45,9 @@ try{
   await scan(page,route,'320px');
   await page.addStyleTag({content:'*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}'});
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Text spacing reflow '+route);
+  await page.addStyleTag({content:'html{font-size:200%!important}'});
+  check(await page.evaluate(()=>parseFloat(getComputedStyle(document.body).fontSize)>=32),'200% body text '+route);
+  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'200% text plus spacing reflow '+route);
   await page.setViewportSize({width:1280,height:900});
  }
  await ready(page,'/');
@@ -78,6 +81,7 @@ finally{
  await browser.close();await new Promise(done=>server.close(done));
  await mkdir('accessibility-results',{recursive:true});
  report.failures=failures;await writeFile('accessibility-results/report.json',JSON.stringify(report,null,2));
+ for(const p of report.pages)for(const review of p.incomplete)console.log('MANUAL_REVIEW '+JSON.stringify({route:p.route,mode:p.mode,...review}));
  console.log(JSON.stringify({pages:report.pages.map(p=>({route:p.route,mode:p.mode,violations:p.violations.length,incomplete:p.incomplete.length})),checks:report.checks,failures},null,2));
  if(failures.length)process.exitCode=1;
 }
