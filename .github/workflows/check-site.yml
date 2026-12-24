@@ -35,15 +35,19 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
+          from urllib.parse import urljoin
           text = Path("_site/index.html").read_text()
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
                   self.ids, self.links, self.details = [], [], 0
+                  self.destinations = []
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
                   if "id" in a:
                       self.ids.append(a["id"])
+                  if tag == "a" and a.get("href"):
+                      self.destinations.append(urljoin("https://tanya221998.github.io/tanyasportfolio.github.io/", a["href"]))
                   if tag == "a" and a.get("href", "").startswith("#"):
                       self.links.append(a["href"][1:])
                   if tag == "details":
@@ -54,7 +58,10 @@ jobs:
           assert page.details == 3, "Missing featured projects"
           assert len(page.ids) == len(set(page.ids)), "Duplicate section IDs"
           assert set(page.links) <= set(page.ids), "Broken section links"
-          assert all(s in text for s in ["Clinical-collaboration capstone", "How I work", "Questions I’m exploring"])
+          assert all(s in text for s in ["LEARNING.", "UNLEARNING.", "RELEARNING.", "Research progress", "Analytical work", "How I work"])
+          assert "practice" not in page.ids and "archive" not in page.ids, "Removed sections returned"
+          assert "hero-mantra" in text and "hero-name" in text, "Missing minimal identity"
+          assert len(page.destinations) == len(set(page.destinations)), "Duplicate link destinations"
           print("Production Jekyll output and navigation checks passed.")
           PY
 
@@ -83,4 +90,5 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
 
