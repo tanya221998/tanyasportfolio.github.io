@@ -30,47 +30,42 @@ function MagneticField(){
   if(!ctx||!hero)return;
   const random=randomLcg(.221998),coarse=window.matchMedia('(pointer: coarse)');
   const palette=['#8fdbc6','#bca7f0','#d8b483','#829ed2'];
-  const cursor={x:0,y:0,active:false};
+  const cursor={x:0,y:0,active:false,lastEmission:-1000};
+  let ripples=[];
   let width=0,height=0,ratio=1,frame=0,last=0,elapsed=0,visible=true,disposed=false,nodes=[];
   function redistribute(){
    width=window.innerWidth;height=window.innerHeight;
    ratio=Math.min(window.devicePixelRatio||1,3);
    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
    ctx.setTransform(ratio,0,0,ratio,0,0);
-   const count=width<650?60:84;
-   if(nodes.length!==count)nodes=Array.from({length:count},(_,id)=>({id,u:random(),v:random(),phase:random()*Math.PI*2,size:3.5+random()*4.5,angle:random()*Math.PI,color:palette[id%palette.length]}));
+   const count=Math.round(Math.min(480,Math.max(120,width*height/4200)));
+   if(nodes.length!==count)nodes=Array.from({length:count},(_,id)=>({id,u:random(),v:random(),phase:random()*Math.PI*2,size:.8+random()*1.3,angle:random()*Math.PI,color:palette[id%palette.length]}));
    nodes.forEach(n=>{n.x=n.u*width;n.y=n.v*height;});
-   cursor.active=false;
+   cursor.active=false;ripples=[];
    draw(0);
   }
   function draw(dt){
    ctx.clearRect(0,0,width,height);
-   const amount=1-Math.exp(-dt/95);
+   const amount=1-Math.exp(-dt/85);
+   ripples=ripples.filter(w=>elapsed-w.time<1400);
    nodes.forEach(n=>{
     const drift=paused||reduced?0:1;
     let tx=n.u*width+Math.sin(elapsed/5500+n.phase)*11*drift;
     let ty=n.v*height+Math.cos(elapsed/6800+n.phase)*13*drift;
-    if(cursor.active&&!coarse.matches&&!paused&&!reduced){
-     const dx=n.x-cursor.x,dy=n.y-cursor.y,d=Math.hypot(dx,dy);
-     if(d<140){
-      const angle=d>.001?Math.atan2(dy,dx):n.phase;
-      const force=Math.pow(1-d/140,2)*125;
-      tx+=Math.cos(angle)*force;ty+=Math.sin(angle)*force;
+    if(!coarse.matches&&!paused&&!reduced){
+     for(const wave of ripples){
+      const age=elapsed-wave.time,d=Math.hypot(tx-wave.x,ty-wave.y),radius=age*.34;
+      const band=(d-radius)/32;
+      if(d>.01&&Math.abs(band)<3){
+       const strength=Math.sin(band*2)*Math.exp(-band*band)*26*(1-age/1400);
+       tx+=(tx-wave.x)/d*strength;ty+=(ty-wave.y)/d*strength;
+      }
      }
     }
     if(dt){n.x+=(tx-n.x)*amount;n.y+=(ty-n.y)*amount;}
-    ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.angle+elapsed/85000);ctx.fillStyle=n.color;ctx.globalAlpha=.65+(n.id%3)*.1;ctx.shadowColor=n.color;ctx.shadowBlur=16;
-    const r=n.size;
-    ctx.beginPath();
-    if(n.id%3===0)ctx.arc(0,0,r,0,Math.PI*2);
-    else if(n.id%3===1){ctx.roundRect(-r*1.65,-r*.55,r*3.3,r*1.1,r*.55);}
-    else{
-     // Quadratic corners give the small triangles soft edges.
-     ctx.moveTo(0,-r*.8);ctx.quadraticCurveTo(0,-r*1.3,r*.35,-r*.65);
-     ctx.lineTo(r*.94,r*.55);ctx.quadraticCurveTo(r*1.18,r,r*.55,r);
-     ctx.lineTo(-r*.55,r);ctx.quadraticCurveTo(-r*1.18,r,-r*.94,r*.55);
-     ctx.lineTo(-r*.35,-r*.65);ctx.quadraticCurveTo(0,-r*1.3,0,-r*.8);
-    }
+    ctx.save();ctx.fillStyle=n.color;ctx.globalAlpha=.6+(n.id%3)*.1;
+    ctx.shadowColor=n.color;ctx.shadowBlur=6;
+    ctx.beginPath();ctx.arc(n.x,n.y,n.size,0,Math.PI*2);
     ctx.fill();ctx.restore();
    });
   }
@@ -85,8 +80,17 @@ function MagneticField(){
    if(!disposed&&visible&&!document.hidden&&!paused&&!reduced)frame=requestAnimationFrame(tick);
    else draw(0);
   }
-  function move(event){if(event.pointerType==='touch'||coarse.matches)return;cursor.x=event.clientX;cursor.y=event.clientY;cursor.active=true;}
-  function leave(){cursor.active=false;}
+  function move(event){
+   if(event.pointerType==='touch'||coarse.matches||paused||reduced)return;
+   const distance=Math.hypot(event.clientX-cursor.x,event.clientY-cursor.y);
+   if((!cursor.active||distance>12)&&elapsed-cursor.lastEmission>45){
+    ripples.push({x:event.clientX,y:event.clientY,time:elapsed});
+    if(ripples.length>12)ripples.shift();
+    cursor.lastEmission=elapsed;cursor.x=event.clientX;cursor.y=event.clientY;
+   }
+   cursor.active=true;
+  }
+  function leave(event){if(event?.relatedTarget)return;cursor.active=false;}
   function resize(){redistribute();sync();}
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();});
   observer.observe(hero);
@@ -115,5 +119,6 @@ if(grid){
 }
 const originalNetwork=document.querySelector('.network');
 if(originalNetwork){const host=document.createElement('div');host.className='network-mount';host.setAttribute('data-renderer','react-d3');originalNetwork.replaceWith(host);createRoot(host).render(<MagneticField/>);}
+
 
 
