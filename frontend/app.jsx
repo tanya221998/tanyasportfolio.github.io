@@ -15,12 +15,6 @@ function ProjectExplorer({projects}){
  <span className="project-copy"><span className="org">{p.organization}</span><span className="project-title">{p.title}</span><span className="description">{p.description}</span><span className="tags">{p.tags}</span><span className="read"><span>{expanded===p.id?'Close project overview':'Read project overview'}</span><span aria-hidden="true">{expanded===p.id?'−':'↗'}</span></span></span>
  </summary><div className="project-body" dangerouslySetInnerHTML={{__html:p.body}}/></details>)}</div></>;
 }
-function PracticeAreas({areas}){
- const [open,setOpen]=useState(null);
- return <>{areas.map((area,i)=><article className="skill" key={area.title}>
- <div className="skill-head"><span className="skill-num">{String(i+1).padStart(2,'0')}</span><h3>{area.title}</h3><button className="skill-toggle" type="button" aria-expanded={open===i} aria-controls={'practice-panel-'+i} onClick={()=>setOpen(open===i?null:i)}>{open===i?'Read less ↑':'Read more ↓'}</button></div>
- <div className="skill-body" id={'practice-panel-'+i} hidden={open!==i} dangerouslySetInnerHTML={{__html:area.body}}/></article>)}</>;
-}
 function MagneticField(){
  const canvasRef=useRef(null);
  const [paused,setPaused]=useState(false);
@@ -44,7 +38,7 @@ function MagneticField(){
    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
    ctx.setTransform(ratio,0,0,ratio,0,0);
    const count=width<650?60:84;
-   if(nodes.length!==count)nodes=Array.from({length:count},(_,id)=>({id,u:random(),v:random(),phase:random()*Math.PI*2,size:2.5+random()*4.5,angle:random()*Math.PI,color:palette[id%palette.length]}));
+   if(nodes.length!==count)nodes=Array.from({length:count},(_,id)=>({id,u:random(),v:random(),phase:random()*Math.PI*2,size:3.5+random()*4.5,angle:random()*Math.PI,color:palette[id%palette.length]}));
    nodes.forEach(n=>{n.x=n.u*width;n.y=n.v*height;});
    cursor.active=false;
    draw(0);
@@ -65,7 +59,7 @@ function MagneticField(){
      }
     }
     if(dt){n.x+=(tx-n.x)*amount;n.y+=(ty-n.y)*amount;}
-    ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.angle+elapsed/85000);ctx.fillStyle=n.color;ctx.globalAlpha=.27+n.id%3*.07;
+    ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.angle+elapsed/85000);ctx.fillStyle=n.color;ctx.globalAlpha=.65+(n.id%3)*.1;ctx.shadowColor=n.color;ctx.shadowBlur=16;
     const r=n.size;
     ctx.beginPath();
     if(n.id%3===0)ctx.arc(0,0,r,0,Math.PI*2);
@@ -119,8 +113,7 @@ if(grid){
  const projects=Array.from(grid.querySelectorAll('.project')).map((card,i)=>({id:String(i),categories:card.dataset.category.split(' '),art:card.querySelector('.project-art').innerHTML,organization:card.querySelector('.org').textContent,title:card.querySelector('.project-title').textContent,description:card.querySelector('.description').textContent,tags:card.querySelector('.tags').textContent,body:card.querySelector('.project-body').innerHTML}));
  const explorer=document.createElement('div');explorer.id='project-explorer';grid.before(explorer);document.querySelector('.filter-bar')?.remove();grid.remove();createRoot(explorer).render(<ProjectExplorer projects={projects}/>);
 }
-const skills=document.querySelector('.skills');
-if(skills){const areas=Array.from(skills.querySelectorAll('.skill')).map(area=>({title:area.querySelector('h3').textContent,body:area.querySelector('.skill-body').innerHTML}));createRoot(skills).render(<PracticeAreas areas={areas}/>);}
 const originalNetwork=document.querySelector('.network');
 if(originalNetwork){const host=document.createElement('div');host.className='network-mount';host.setAttribute('data-renderer','react-d3');originalNetwork.replaceWith(host);createRoot(host).render(<MagneticField/>);}
+
 
