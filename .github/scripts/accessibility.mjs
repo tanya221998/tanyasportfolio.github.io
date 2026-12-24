@@ -51,6 +51,24 @@ try{
   await page.setViewportSize({width:1280,height:900});
  }
  await ready(page,'/');
+ const diagramContrast=await page.evaluate(()=>{
+  const rgba=value=>{const m=value.match(/[\d.]+/g).map(Number);return [m[0],m[1],m[2],m.length>3?m[3]:1];};
+  const over=(fg,bg)=>fg.slice(0,3).map((v,i)=>v*fg[3]+bg[i]*(1-fg[3]));
+  const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((v,c,i)=>v+c*[.2126,.7152,.0722][i],0);
+  const ratio=(a,b)=>{const l=[luminance(a),luminance(b)].sort((x,y)=>x-y);return (l[1]+.05)/(l[0]+.05);};
+  const h=document.querySelector('.hero-name'),panel=document.querySelector('.mental-model');
+  const bg=rgba(getComputedStyle(panel).backgroundColor);let composite=bg.slice(0,3);
+  for(const selector of ['.mental-learn','.mental-unlearn','.mental-relearn','.mental-intersection'])composite=over(rgba(getComputedStyle(document.querySelector(selector)).fill),composite);
+  return {opaque:rgba(getComputedStyle(h).backgroundColor)[3]===1&&bg[3]===1,
+   heading:ratio(rgba(getComputedStyle(h).color),rgba(getComputedStyle(h).backgroundColor)),
+   labels:[...document.querySelectorAll('.mental-label,.mental-focus')].map(e=>ratio(rgba(getComputedStyle(e).fill),composite)),
+   outlines:[...document.querySelectorAll('.mental-circle')].map(e=>ratio(rgba(getComputedStyle(e).stroke),composite))};
+ });
+ check(diagramContrast.opaque,'Hero and diagram text have opaque backing panels');
+ check(diagramContrast.heading>=4.5,'Hero heading contrast >= 4.5:1');
+ check(diagramContrast.labels.every(v=>v>=4.5),'All Venn text exceeds 4.5:1 even against the combined circle fills');
+ check(diagramContrast.outlines.every(v=>v>=3),'Venn circle outlines exceed 3:1 against the combined fills');
+ report.manualReviews=[{finding:'axe cannot resolve the overlapping canvas/SVG background',resolution:'Opaque backing panels and explicit worst-case composited color calculations were checked, alongside visual inspection.',measurements:diagramContrast}];
  await page.keyboard.press('Tab');
  check(await page.locator('.skip').evaluate(e=>e===document.activeElement),'Skip link first in keyboard order');
  await page.keyboard.press('Enter');
