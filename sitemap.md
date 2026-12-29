@@ -28,3 +28,8 @@ description: An alternative way to navigate Tanya Singh's portfolio and research
 ## Case study
 
 - [Duke Events Management Board]({{ '/duke-events.html' | relative_url }})
+
+
+## Writing elsewhere
+
+- [Other thoughts on Medium](https://medium.com/@singhtanu22298)
