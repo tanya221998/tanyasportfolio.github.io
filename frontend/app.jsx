@@ -36,10 +36,10 @@ function MagneticField(){
   let width=0,height=0,ratio=1,frame=0,last=0,elapsed=0,visible=true,disposed=false,nodes=[];
   function redistribute(){
    width=hero.clientWidth;height=hero.clientHeight;
-   ratio=Math.min(window.devicePixelRatio||1,3);
+   ratio=Math.min(window.devicePixelRatio||1,coarse.matches?2:3);
    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
    ctx.setTransform(ratio,0,0,ratio,0,0);
-   const count=Math.round(Math.min(480,Math.max(120,width*height/4200)));
+   const count=Math.round(Math.min(coarse.matches?240:480,Math.max(120,width*height/4200)));
    if(nodes.length!==count)nodes=Array.from({length:count},(_,id)=>({id,u:random(),v:random(),phase:random()*Math.PI*2,size:.8+random()*1.3,angle:random()*Math.PI,color:palette[id%palette.length]}));
    nodes.forEach(n=>{n.x=n.u*width;n.y=n.v*height;});
    cursor.active=false;ripples=[];
@@ -51,8 +51,8 @@ function MagneticField(){
    ripples=ripples.filter(w=>elapsed-w.time<1400);
    nodes.forEach(n=>{
     const drift=paused||reduced?0:1;
-    let tx=n.u*width+Math.sin(elapsed/5500+n.phase)*11*drift;
-    let ty=n.v*height+Math.cos(elapsed/6800+n.phase)*13*drift;
+    let tx=n.u*width+Math.sin(elapsed/(coarse.matches?3800:5500)+n.phase)*(coarse.matches?18:11)*drift;
+    let ty=n.v*height+Math.cos(elapsed/(coarse.matches?4600:6800)+n.phase)*(coarse.matches?22:13)*drift;
     if(!coarse.matches&&!paused&&!reduced){
      for(const wave of ripples){
       const age=elapsed-wave.time,d=Math.hypot(tx-wave.x,ty-wave.y),radius=age*.34;
@@ -72,7 +72,7 @@ function MagneticField(){
   }
   function tick(now){
    if(disposed)return;
-   if(ratio!==Math.min(window.devicePixelRatio||1,3))redistribute();
+   if(ratio!==Math.min(window.devicePixelRatio||1,coarse.matches?2:3))redistribute();
    const dt=last?Math.min(now-last,50):16.67;last=now;elapsed+=dt;draw(dt);
    frame=requestAnimationFrame(tick);
   }
