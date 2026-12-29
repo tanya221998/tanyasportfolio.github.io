@@ -3,17 +3,12 @@ import {createRoot} from 'react-dom/client';
 import {randomLcg} from 'd3';
 
 function ProjectExplorer({projects}){
- const [filter,setFilter]=useState('all'),[expanded,setExpanded]=useState(null);
- const choices=[['all','Show all'],['analytics','Analytics'],['systems','Information systems'],['learning','Learning products']];
- const visible=projects.filter(p=>filter==='all'||p.categories.includes(filter));
- return <><div className="filter-bar" role="group" aria-label="Filter featured projects">
- {choices.map(([key,label])=><button key={key} type="button" aria-pressed={filter===key} onClick={()=>{setFilter(key);setExpanded(null);}}>{label}</button>)}
- <span className="filter-count" role="status" aria-live="polite">{visible.length} {visible.length===1?'project':'projects'}</span></div>
- <div className="project-grid">{visible.map(p=><details key={p.id} className="project" open={expanded===p.id}>
+ const [expanded,setExpanded]=useState(null);
+ return <div className="project-grid">{projects.map(p=><details key={p.id} className="project" open={expanded===p.id}>
  <summary onClick={event=>{event.preventDefault();setExpanded(expanded===p.id?null:p.id);}}>
  <span className="project-art" dangerouslySetInnerHTML={{__html:p.art}}/>
  <span className="project-copy"><span className="org">{p.organization}</span><span className="project-title">{p.title}</span><span className="description">{p.description}</span><span className="tags">{p.tags}</span><span className="read"><span>{expanded===p.id?'Close project overview':'Read project overview'}</span><span aria-hidden="true">{expanded===p.id?'−':'↗'}</span></span></span>
- </summary><div className="project-body" dangerouslySetInnerHTML={{__html:p.body}}/></details>)}</div></>;
+ </summary><div className="project-body" dangerouslySetInnerHTML={{__html:p.body}}/></details>)}</div>;
 }
 function MagneticField(){
  const canvasRef=useRef(null);
@@ -118,11 +113,12 @@ function MagneticField(){
 // Read curated, server-rendered portfolio content. Never fetch private project data.
 const grid=document.querySelector('.project-grid');
 if(grid){
- const projects=Array.from(grid.querySelectorAll('.project')).map((card,i)=>({id:String(i),categories:card.dataset.category.split(' '),art:card.querySelector('.project-art').innerHTML,organization:card.querySelector('.org').textContent,title:card.querySelector('.project-title').textContent,description:card.querySelector('.description').textContent,tags:card.querySelector('.tags').textContent,body:card.querySelector('.project-body').innerHTML}));
- const explorer=document.createElement('div');explorer.id='project-explorer';grid.before(explorer);document.querySelector('.filter-bar')?.remove();grid.remove();createRoot(explorer).render(<ProjectExplorer projects={projects}/>);
+ const projects=Array.from(grid.querySelectorAll('.project')).map((card,i)=>({id:String(i),art:card.querySelector('.project-art').innerHTML,organization:card.querySelector('.org').textContent,title:card.querySelector('.project-title').textContent,description:card.querySelector('.description').textContent,tags:card.querySelector('.tags').textContent,body:card.querySelector('.project-body').innerHTML}));
+ const explorer=document.createElement('div');explorer.id='project-explorer';grid.before(explorer);grid.remove();createRoot(explorer).render(<ProjectExplorer projects={projects}/>);
 }
 const originalNetwork=document.querySelector('.network');
 if(originalNetwork){const host=document.createElement('div');host.className='network-mount';host.setAttribute('data-renderer','react-d3');originalNetwork.replaceWith(host);createRoot(host).render(<MagneticField/>);}
+
 
 
 
