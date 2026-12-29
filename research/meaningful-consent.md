@@ -2,41 +2,47 @@
 layout: default
 research_detail: true
 title: Meaningful consent and organizational priorities
-stage: Research direction · Study design
+stage: A question I’m working through
 summary: How organizational priorities and interface choices influence whether consent supports understanding
   as well as task completion.
 description: How organizational priorities and interface choices influence whether consent supports understanding
   as well as task completion.
 ---
 
+## A completed form leaves something unanswered
+
+A consent screen can tell an organization that a person reached the end and clicked a button. I am interested in what that record leaves out. Did the person understand the choice? Did it match what they wanted? Could they reasonably choose something else?
+
+That leads me beyond the wording of a screen to the organization behind it. If success is defined only as completion, an interface that encourages a quick click may look successful even when understanding remains uncertain.
+
 ## Research question
 
-How do governance practices and performance priorities influence the adoption of consent mechanisms that support understanding?
+How do organizational priorities and governance practices shape consent mechanisms that support understanding, and how should that understanding be evaluated?
 
-## Why I am asking
+## I would start with the organization
 
-I’m interested in how organizations define successful consent, what they measure, and how those choices influence the interfaces people encounter.
+The proposed first stage would combine interviews with a review of consent-design practices and the measures used to judge them. I would want to understand who makes design decisions, what constraints they face and how they resolve competing goals.
 
-## Potential approach
+These interviews have not taken place. Their purpose would be to establish a grounded account of the design problem before choosing an interface feature to test. I would not assume in advance that every organization has the same priorities or freedom to change its process.
 
-Begin with interviews and analysis of consent-design practices and success measures, then develop a focused interface comparison examining comprehension and decision burden.
+## Then make a focused comparison
+
+A later interface study could compare two ways of presenting the same choice and substantive information. The specific feature would follow from the earlier work, rather than treating “better consent” as a single universal design.
+
+I would keep genuine options available in both versions and examine whether people understand the consequences. Legal adequacy and measured understanding are different questions; an interface experiment alone would not settle the former.
 
 ## What I would measure
 
-Comprehension, alignment with stated preferences, decision burden and organizational definitions of success.
+Candidate outcomes include comprehension, alignment with preferences expressed before the choice, decision burden and completion. Each tells us something different. A completed interaction is not proof of understanding, and declining consent is not automatically evidence of a poor interface.
 
-## Key distinction
+Preference alignment also requires care: people can change their minds after learning something. I would distinguish a changed preference from a choice that contradicts what the person believes they selected.
 
-A completed consent interaction and an informed choice need to be measured separately.
+## What could challenge the idea
 
-## What connects this work
+Additional explanation may overwhelm people. A checkpoint may improve a comprehension score while making a routine task unnecessarily difficult. I would want the evaluation to make those costs visible instead of assuming that more reading or more friction is inherently protective.
 
-Across these ideas, I want to distinguish task completion, genuine understanding and the ability to act independently later. Questions about participation, trust and the usefulness of organizational analytics remain part of that agenda.
+Organizational incentives may also limit whether an apparently useful design is adopted. That is part of the question, not a complication to remove from it.
 
-## Related early-stage direction
+## What comes next
 
-### Evaluating institutional AI
-
-Candidate questions about retrieval faithfulness, citation accuracy, consent comprehension and calibrated reliance. The first step is a bounded benchmark or interface study, rather than a broad deployment claim.
-
-This is an early candidate direction rather than an active empirical study.
+This is a proposed sequence of work. The immediate task would be to narrow the consent setting, develop an interview guide and define meaningful outcomes. I have not conducted the interviews, tested an interface or established empirical findings.
