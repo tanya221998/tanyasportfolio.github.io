@@ -2,41 +2,45 @@
 layout: default
 research_detail: true
 title: Continued use after technology failures
-stage: Research direction · Study design
+stage: A question I’m working through
 summary: How early failures and recovery experiences influence whether people return to a technology,
   seek help or work around it.
 description: How early failures and recovery experiences influence whether people return to a technology,
   seek help or work around it.
 ---
 
+## A repair is not always the end of a failure
+
+A tool can be working again while the person using it is still making a different plan. They might ask a colleague, keep a backup or avoid the feature that failed. From the system’s point of view, the incident is closed. From the user’s point of view, something may have changed.
+
+My work with classroom technology has made me curious about that gap. I want to understand what recovery looks like after the technical repair, especially when someone needs to decide whether to rely on the tool again.
+
 ## Research question
 
-How do early failures and the experience of recovery shape whether people return to a technology?
+How do early failures and recovery experiences shape later use, help-seeking and workarounds?
 
-## Why I am asking
+## Where I would begin
 
-My work with classroom technology motivates questions about what happens after a tool is introduced: whether people keep using it, work around it, seek help or stop relying on it.
+I would start by defining a bounded technology and an observable sequence: initial use, a failure or support experience, and a later opportunity to use the tool. Actual reliability, perceived reliability and previous experience would be treated as different things.
 
-## Potential approach
+An observational study could connect support experiences with subsequent behavior, subject to data access and an adequate account of the opportunities people had to use the tool. A person cannot return to a system if their later work does not require it.
 
-Develop an observational study of support experiences and subsequent use, followed by a possible experiment varying recovery guidance. Distinguish actual reliability, perceived reliability and prior experience.
+## A possible follow-up comparison
 
-## What I would measure
+Once the observational patterns and practical setting are clearer, an experiment could vary recovery guidance after the same simulated failure. For example, guidance might explain how to recover and what happened, rather than merely announcing that the system is available again.
 
-Subsequent use, help-seeking, confidence and independent recovery on later tasks.
+I would keep the failure and recovery conditions comparable. The aim would be to understand the contribution of guidance, rather than bundle it with a more reliable system or better support access.
 
-## Key distinction
+## What I would look for
 
-An association between early failures and later avoidance would not, by itself, establish causation.
+Candidate outcomes include later use when the tool is relevant, help-seeking, confidence and independent recovery on a later task. Workarounds would need their own definition: using another route may be a sensible response rather than a failure to adopt technology.
 
-## What connects this work
+Missing activity in a log would not establish abandonment. I would need to consider scheduling, alternative tools, incomplete records and whether the user had any reason to return.
 
-Across these ideas, I want to distinguish task completion, genuine understanding and the ability to act independently later. Questions about participation, trust and the usefulness of organizational analytics remain part of that agenda.
+## What would keep the claim honest
 
-## Related early-stage direction
+Early failures may be associated with more difficult tasks or less familiar users. Those differences could also predict later use. An association would therefore not establish that a failure caused avoidance. I would report the limits of an observational design and reserve causal claims for a comparison that supports them.
 
-### From service logs to interventions
+## What comes next
 
-Candidate work links recurring incidents with asset and scheduling context, then tests whether maintenance or routing changes improve service. Predictive accuracy and intervention effects would be evaluated separately.
-
-This is an early candidate direction rather than an active empirical study.
+This is a developing research direction. The next step would be a process map, an inventory of feasible measures and a small synthetic sequence showing how support records and later opportunities could be linked. Institutional data access and review would precede any empirical campus study.
