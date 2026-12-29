@@ -9,15 +9,15 @@ featured:
 - number: '01'
   organization: Duke Law School
   title: From event listings to an operational view
-  description: A five-day Power BI board that brings event schedules, locations and priority levels into
-    one view.
+  description: A five-day Power BI board for seeing what is happening, where it is happening and which
+    events need attention.
   tags: Power BI · Dashboard design · Operational reporting
   question: How can the presentation of event information support day-to-day coordination?
   body: '### The project
 
-    I developed an Events Management Board for Duke Law School in Power BI,
+    I built this board in Power BI for Duke Law School. I wanted the schedule to answer a few practical questions together,
 
-    organizing event information into five date columns and a consistent card layout.
+    so I organized the events into five date columns with the same card layout throughout.
 
 
     ### The design
@@ -267,25 +267,18 @@ research:
       be evaluated separately.
 ---
 
-My career has taken me across nuclear research, educational technology, food
-certification and higher education. The industries have changed, but my approach
-has stayed consistent: learn the system, understand the people and build something
-useful.
+I have moved between research, learning products and university operations. Each setting has made me learn a different vocabulary, and occasionally let go of something I thought I already understood. That part has stayed interesting.
 
-My training in business analytics at Duke’s Fuqua School of Business strengthened
-my interest in understanding unfamiliar problems. Understanding a domain is as
-important to me as choosing a tool.
+I studied business analytics at Duke’s Fuqua School of Business and now work as an Associate in Research at Duke. Building a dashboard or a feedback form often leaves me with another question: what will someone do with the information once it is in front of them?
 
 ### How I work
 
-I start by asking what is happening, who is affected and what the constraints are.
-From there, I investigate the domain, clarify requirements and develop tools that
-respond to the work people actually need to do.
+I usually begin by trying to understand the work before deciding what to build. Who is using the system? Where does the process become confusing? What are we calling a successful outcome, and does that definition make sense to the person doing the task?
 
-I’m particularly interested in what happens after a system becomes available:
-how people decide whether to rely on it, how interface guidance shapes learning
-and judgment, and what happens after a failure. My developing research questions
-connect these everyday experiences to information systems and organizational decisions.
+Those questions are also shaping my research interests. I want to understand how people learn with technology, what happens when that technology fails, and whether making an interaction easier always helps the person using it. I’m still working through the boundaries of these ideas. The research pages show the questions and proposed approaches as they develop.
 
+### Other thoughts
 
+Not everything I write starts with a research question. Sometimes it starts with a place I visited, a routine, or a thought that stayed longer than I expected.
 
+<a class="writing-link" href="https://medium.com/@singhtanu22298">Other thoughts on Medium ↗</a>
