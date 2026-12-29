@@ -11,7 +11,10 @@ description: How organizational priorities and interface choices influence wheth
 
 ## A completed form leaves something unanswered
 
-A consent screen can tell an organization that a person reached the end and clicked a button. I am interested in what that record leaves out. Did the person understand the choice? Did it match what they wanted? Could they reasonably choose something else?
+A consent screen can tell an organization that a person reached the end and clicked a button. I am interested in what that record leaves out. 
+Did the person understand the choice? 
+Did it match what they wanted? 
+Could they reasonably choose something else?
 
 That leads me beyond the wording of a screen to the organization behind it. If success is defined only as completion, an interface that encourages a quick click may look successful even when understanding remains uncertain.
 
@@ -21,9 +24,7 @@ How do organizational priorities and governance practices shape consent mechanis
 
 ## I would start with the organization
 
-The proposed first stage would combine interviews with a review of consent-design practices and the measures used to judge them. I would want to understand who makes design decisions, what constraints they face and how they resolve competing goals.
-
-These interviews have not taken place. Their purpose would be to establish a grounded account of the design problem before choosing an interface feature to test. I would not assume in advance that every organization has the same priorities or freedom to change its process.
+The proposed first stage would combine interviews with a review of consent-design practices and the measures used to judge them. I would want to understand who makes design decisions, what constraints they face and how they resolve competing goals. Their purpose would be to establish a grounded account of the design problem before choosing an interface feature to test. It would be wrong to assume in advance that every organization has the same priorities or freedom to change its process.
 
 ## Then make a focused comparison
 
