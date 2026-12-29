@@ -1,44 +1,18 @@
-# Hi, I’m Tanya 👋
+# Tanya Singh’s portfolio
 
-I enjoy solving problems that require understanding unfamiliar systems.
+A GitHub Pages portfolio with research questions, interactive articles and an
+analytical case study. Jekyll renders the content; React and D3 provide the project
+disclosure and particle background.
 
-Over the course of my career, I have worked across nuclear research, educational technology, food certification, and the Office of Climate and Sustainability for higher education. The industries have changed, but my approach has stayed the same: learn the system, understand the people, and build solutions that help teams make better decisions.
+**Start with [EDITING.md](EDITING.md) to change content or appearance.**
 
-This portfolio collects the projects, lessons, and problem-solving patterns I have developed along the way.
+Site-wide identity and public links live in `_config.yml`. Research detail pages
+supply their own project titles; shared templates construct browser-tab titles.
+Navigation, teaser copy, theme tokens and repeated artwork each have one source.
 
-## What you will find here
+The `Build React and D3 portfolio` workflow builds, validates and deploys `main`.
+Validation includes generated links and titles, desktop/mobile reflow, keyboard
+access, touch-only ambient motion, reduced motion and automated WCAG rules.
 
-- Business intelligence and analytics work
-- Product and operational improvements
-- Stakeholder-driven problem-solving
-- Dashboards and reporting systems
-- Research, experimentation, and learning
-
-## Featured work
-
-### Decision Intelligence for Food Certification
-Built dashboards and reporting systems for a regulated environment, including executive reporting and Row-Level Security.
-
-### Operational Analytics in Higher Education
-Created dashboards, surveys, and process improvements to help teams coordinate events, track issues, and improve internal workflows.
-
-### Learning Complex Systems
-Worked across technical and scientific domains where the main task was to understand a new system quickly and turn that understanding into practical solutions.
-
-## How I work
-
-I usually start with uncertainty.
-
-I ask what is happening, who is affected, what the constraints are, and what a useful outcome looks like. Then I research the domain, build a solution, test it in the real world, and refine it based on feedback.
-
-## Current interests
-
-- Design Theory
-- Survey Building
-- Requirements Gathering
-- Pain point discovery
-- Better ways to organise complex information
-
-## Next
-
-Explore my projects to see how this approach shows up in different settings.
+[DESIGN.md](DESIGN.md) preserves the original design review as historical context.
+Current editing instructions are maintained only in [EDITING.md](EDITING.md).
