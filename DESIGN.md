@@ -1,5 +1,9 @@
 # Portfolio design review — 2 December 2026
 
+> Historical design research. The palette, typography and page structure below
+> describe the initial proposal, not the current implementation. See
+> [EDITING.md](EDITING.md) for the current content map and editing instructions.
+
 ## What was actually assessed
 
 A qualitative desktop review of the live homepages and project galleries of
@@ -86,20 +90,6 @@ readers. Do not present it as statistically representative.
   contact actions. Section visibility measures exposure, not eye gaze.
 - Keep the draft free of third-party analytics until a measurement choice is made.
 
-## Editing and publishing
+## Current implementation
 
-The content lives in index.md. Edit the introductory YAML fields, featured project
-bodies (Markdown blocks), archive groups and research questions there. The About
-section is ordinary Markdown after the closing front-matter delimiter.
-
-The layout and embedded responsive CSS live in _layouts/default.html. GitHub Pages
-configuration lives in _config.yml. No external fonts, JavaScript libraries or
-analytics are required.
-
-This repository is a project site: its standard URL after Pages is enabled on the
-chosen publishing branch is https://tanya221998.github.io/tanyasportfolio.github.io/.
-The draft branch is for review and is not itself a deployed preview.
-
-Before publishing: confirm case-study wording, current role, public contact method,
-capstone attribution and permission for artifacts. Add a CV and personal material
-when Tanya supplies them. The existing README and LICENSE are preserved.
+Editing and publishing instructions are maintained in [EDITING.md](EDITING.md).

@@ -4,32 +4,27 @@ research_detail: true
 navigation_page: true
 title: Sitemap
 stage: Site navigation
-summary: Find the portfolio sections, research projects and Duke case study.
-description: An alternative way to navigate Tanya Singh's portfolio and research pages.
+summary: Find the portfolio sections, research projects, case study and other writing.
 ---
 
 ## Portfolio
 
-- [Research progress]({{ '/' | relative_url }}#research)
-- [Interactive articles]({{ '/' | relative_url }}#visual-research)
-- [Analytical work]({{ '/' | relative_url }}#work)
-- [About Tanya]({{ '/' | relative_url }}#about)
-- [Get in touch]({{ '/' | relative_url }}#contact)
+{% for item in site.data.navigation %}
+- [{{ item.label }}]({{ '/' | relative_url }}#{{ item.anchor }})
+{% endfor %}
 
 ## Research projects
 
-- [Classroom AV investments and instructional continuity]({{ '/research/classroom-av.html' | relative_url }})
-- [AI error costs and advice reliance]({{ '/research/ai-error-costs.html' | relative_url }})
-- [Efficiency and decision quality]({{ '/research/decision-quality.html' | relative_url }})
-- [Help-seeking and acknowledged uncertainty]({{ '/research/help-seeking.html' | relative_url }})
-- [Continued use after technology failures]({{ '/research/technology-recovery.html' | relative_url }})
-- [Meaningful consent and organizational priorities]({{ '/research/meaningful-consent.html' | relative_url }})
+{% for card in site.data.research %}{% assign detail = site.pages | where: 'url', card.path | first %}
+- [{{ detail.title }}]({{ card.path | relative_url }})
+{% endfor %}
 
 ## Case study
 
-- [Duke Events Management Board]({{ '/duke-events.html' | relative_url }})
-
+{% assign case_studies = site.pages | where: 'case_study', true %}{% for study in case_studies %}
+- [{{ study.title }}]({{ study.url | relative_url }})
+{% endfor %}
 
 ## Writing elsewhere
 
-- [Other thoughts on Medium](https://medium.com/@singhtanu22298)
+- [Other thoughts on Medium]({{ site.links.medium }})

@@ -1,0 +1,19 @@
+# Card order and short summaries. Titles come from the linked research pages.
+- path: /research/classroom-av.html
+  summary: A room can have better equipment and still be harder to teach in. I want
+    to understand when an upgrade actually helps.
+- path: /research/ai-error-costs.html
+  summary: A false alarm and a missed case do not always cost the same. Does that
+    change which AI advice we follow?
+- path: /research/decision-quality.html
+  summary: We make tools easier to use. But what happens to the thinking we used to
+    do along the way?
+- path: /research/help-seeking.html
+  summary: What if a learner needs a hint but cannot explain where they are stuck?
+    I want to look at that moment.
+- path: /research/technology-recovery.html
+  summary: After a tool fails, fixing it may not be enough. What makes someone willing
+    to rely on it again?
+- path: /research/meaningful-consent.html
+  summary: Clicking “agree” tells us that someone finished a form. I want to know
+    what they understood before they clicked.

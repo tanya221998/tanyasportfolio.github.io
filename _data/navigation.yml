@@ -1,0 +1,16 @@
+- label: Research progress
+  anchor: research
+  primary: true
+- label: Interactive articles
+  anchor: visual-research
+  primary: false
+- label: Analytical work
+  anchor: work
+  primary: true
+- label: About
+  anchor: about
+  primary: true
+- label: Get in touch
+  anchor: contact
+  primary: true
+  button: true

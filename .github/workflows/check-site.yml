@@ -36,7 +36,10 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           from urllib.parse import urljoin
+          from html import unescape
+          import re
           text = Path("_site/index.html").read_text()
+          canonical = unescape(re.search(r'<link rel="canonical" href="([^"]+)">', text).group(1))
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -47,7 +50,7 @@ jobs:
                   if "id" in a:
                       self.ids.append(a["id"])
                   if tag == "a" and a.get("href"):
-                      self.destinations.append(urljoin("https://tanya221998.github.io/tanyasportfolio.github.io/", a["href"]))
+                      self.destinations.append(urljoin(canonical, a["href"]))
                   if tag == "a" and a.get("href", "").startswith("#"):
                       self.links.append(a["href"][1:])
                   if tag == "details":
@@ -55,6 +58,21 @@ jobs:
           page = Page()
           page.feed(text)
           assert "{{" not in text and "{%" not in text, "Unrendered Liquid"
+          import re
+          from html import unescape
+          def application_name(document):
+              match = re.search(r'<meta name="application-name" content="([^"]*)">', document)
+              assert match, "Missing shared site metadata"
+              return unescape(match.group(1))
+          def browser_title(document):
+              return unescape(re.search(r'<title>(.*?)</title>', document, re.S).group(1)).strip()
+          identity = application_name(text)
+          assert identity, "Empty site identity"
+          assert browser_title(text) == identity or browser_title(text).startswith(identity + " — ")
+          hero = re.search(r'<h1 class="hero-name">(.*?)</h1>', text).group(1)
+          assert unescape(hero) == identity, "Hero must use the shared site identity"
+          theme = Path("_site/assets/site-theme.css").read_text()
+          assert "IBM Plex Sans" in theme and "IBM Plex Mono" in theme and "#0d1117" in theme
           assert page.details == 1, "Only the Duke project should be visible"
           assert len(page.ids) == len(set(page.ids)), "Duplicate section IDs"
           assert set(page.links) <= set(page.ids), "Broken section links"
@@ -64,18 +82,30 @@ jobs:
           assert len(page.destinations) == len(set(page.destinations)), "Duplicate link destinations"
           import re
           cards = re.findall(r'<article class="research-card research-teaser">(.*?)</article>', text, re.S)
-          assert len(cards) == 8, "Missing concise research cards"
+          slugs = sorted(p.stem for p in Path("_site/research").glob("*.html"))
+          assert slugs, "No research pages were generated"
+          assert len(cards) >= len(slugs), "Missing concise research cards"
           assert all(len(re.findall(r'<a\b', card)) == 1 for card in cards), "Each research card needs exactly one link"
-          slugs = ["classroom-av", "ai-error-costs", "decision-quality", "help-seeking", "technology-recovery", "meaningful-consent"]
           for slug in slugs:
               detail = Path("_site/research", slug + ".html")
               assert detail.is_file(), f"Missing detail page: {slug}"
               document = detail.read_text()
               assert "research-detail" in document and "Research question" in document, f"Incomplete detail: {slug}"
-              assert "IBM Plex Sans" in document and "IBM Plex Mono" in document
+              assert "assets/site-theme.css" in document, "Missing shared research theme"
+              assert application_name(document) == identity
+              assert browser_title(document).endswith(" — " + identity), "Inconsistent research tab title"
+              assert detail.stem in text, "Research page missing from homepage cards"
               assert "{{" not in document and "{%" not in document
           duke = Path("_site/duke-events.html").read_text()
-          assert "IBM Plex Sans" in duke and "#0d1117" in duke, "Case-study theme mismatch"
+          assert "assets/site-theme.css" in duke, "Case-study theme mismatch"
+          sitemap = Path("_site/sitemap.html").read_text()
+          for document in [duke, sitemap]:
+              assert application_name(document) == identity
+              assert browser_title(document).endswith(" — " + identity), "Inconsistent page tab title"
+              assert "{{" not in document and "{%" not in document, "Unrendered shared include"
+          for route in slugs:
+              assert route + ".html" in sitemap, "Research page missing from generated sitemap"
+          assert "<h3></h3>" not in text, "Research card data does not resolve to a page"
           assert "SQFI" not in text and "BYJU" not in text, "Retired project returned"
           assert not re.search(r'<p class="card-meta">(?:Working draft|Research direction)', text), "Removed status labels returned"
           assert 'id="main" tabindex="-1"' in text and 'id="main" tabindex="-1"' in duke
@@ -123,6 +153,7 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
 
 
 

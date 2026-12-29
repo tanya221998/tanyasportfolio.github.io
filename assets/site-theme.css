@@ -1,0 +1,18 @@
+/* Shared design tokens. Page styles control layout, not the site identity or palette. */
+:root {
+  color-scheme: dark;
+  --paper: #0d1117;
+  --surface: #151c25;
+  --ink: #f0f3f7;
+  --muted: #bdc8d6;
+  --accent: #c3afff;
+  --cool: #8fdbc6;
+  --blue: var(--cool);
+  --line: #2c3745;
+  --wash: #111922;
+  --focus: #f6d675;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --sans: var(--font-sans);
+  --serif: var(--font-sans);
+}
