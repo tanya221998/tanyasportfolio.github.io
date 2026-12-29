@@ -1,9 +1,11 @@
 {%- assign document_title = page.title | default: site.title -%}
+{%- assign title_separator = site.title_separator -%}
+{%- if title_separator == nil -%}{%- assign title_separator = ' ' -%}{%- endif -%}
 <meta name="description" content="{{ page.description | default: site.description | escape }}">
 <meta name="application-name" content="{{ site.title | escape }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<title>{% if page.home %}{{ site.title | escape }}{% if site.tagline and site.tagline != empty %} — {{ site.tagline | escape }}{% endif %}{% else %}{{ document_title | escape }}{% if document_title != site.title %} — {{ site.title | escape }}{% endif %}{% endif %}</title>
+<title>{% if page.home %}{{ site.title | escape }}{% if site.tagline and site.tagline != empty %}{{ title_separator | escape }}{{ site.tagline | escape }}{% endif %}{% else %}{{ document_title | escape }}{% if document_title != site.title %}{{ title_separator | escape }}{{ site.title | escape }}{% endif %}{% endif %}</title>
 <meta name="theme-color" content="#0d1117">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
