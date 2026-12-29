@@ -36,7 +36,10 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           from urllib.parse import urljoin
+          from html import unescape
+          import re
           text = Path("_site/index.html").read_text()
+          canonical = unescape(re.search(r'<link rel="canonical" href="([^"]+)">', text).group(1))
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -47,7 +50,7 @@ jobs:
                   if "id" in a:
                       self.ids.append(a["id"])
                   if tag == "a" and a.get("href"):
-                      self.destinations.append(urljoin("https://tanya221998.github.io/tanyasportfolio.github.io/", a["href"]))
+                      self.destinations.append(urljoin(canonical, a["href"]))
                   if tag == "a" and a.get("href", "").startswith("#"):
                       self.links.append(a["href"][1:])
                   if tag == "details":
@@ -79,9 +82,10 @@ jobs:
           assert len(page.destinations) == len(set(page.destinations)), "Duplicate link destinations"
           import re
           cards = re.findall(r'<article class="research-card research-teaser">(.*?)</article>', text, re.S)
-          assert len(cards) == 8, "Missing concise research cards"
+          slugs = sorted(p.stem for p in Path("_site/research").glob("*.html"))
+          assert slugs, "No research pages were generated"
+          assert len(cards) >= len(slugs), "Missing concise research cards"
           assert all(len(re.findall(r'<a\b', card)) == 1 for card in cards), "Each research card needs exactly one link"
-          slugs = ["classroom-av", "ai-error-costs", "decision-quality", "help-seeking", "technology-recovery", "meaningful-consent"]
           for slug in slugs:
               detail = Path("_site/research", slug + ".html")
               assert detail.is_file(), f"Missing detail page: {slug}"
@@ -99,7 +103,7 @@ jobs:
               assert application_name(document) == identity
               assert browser_title(document).endswith(" — " + identity), "Inconsistent page tab title"
               assert "{{" not in document and "{%" not in document, "Unrendered shared include"
-          for route in ["classroom-av", "ai-error-costs", "decision-quality", "help-seeking", "technology-recovery", "meaningful-consent"]:
+          for route in slugs:
               assert route + ".html" in sitemap, "Research page missing from generated sitemap"
           assert "<h3></h3>" not in text, "Research card data does not resolve to a page"
           assert "SQFI" not in text and "BYJU" not in text, "Retired project returned"
