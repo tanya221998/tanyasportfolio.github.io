@@ -1,12 +1,19 @@
+# Site identity: edit these values once for the entire portfolio.
 title: Tanya Singh
+tagline: Analytics & Information Systems
 description: Analytics, information systems and the people who use them.
-url: "https://tanya221998.github.io"
-baseurl: "/tanyasportfolio.github.io"
+url: https://tanya221998.github.io
+baseurl: /tanyasportfolio.github.io
+links:
+  github: https://github.com/tanya221998
+  medium: https://medium.com/@singhtanu22298
+  fuel_cycle: https://tanya221998.github.io/india-fuel-cycle-explorer/
+  memory_retrieval: https://tanya221998.github.io/tip-of-the-tongue-retrieval/
 markdown: kramdown
 kramdown:
   input: GFM
   auto_ids: false
 exclude:
-  - README.md
-  - DESIGN.md
-  - EDITING.md
+- README.md
+- DESIGN.md
+- EDITING.md
