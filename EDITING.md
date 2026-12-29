@@ -7,11 +7,14 @@ Edit `_config.yml`. This is the only place to change:
 ```yaml
 title: Tanya Singh
 tagline: Analytics & Information Systems
+title_separator: " "
 ```
 
 `title` supplies the site name in the navigation, hero, footer and browser tabs.
-The homepage tab shows `title — tagline`. Other pages show `page title — site title`.
-Leave `tagline` empty to omit it from the homepage tab. Use quotes around YAML
+The homepage tab joins `title` and `tagline` with `title_separator`. Other pages
+join `page title` and `site title` with the same setting. Use `" "` for one space,
+`" | "` for a pipe, or `""` for no separator. Keep quotes around the separator so
+YAML preserves its spaces. Leave `tagline` empty or remove it to omit it from the homepage tab. Use quotes around YAML
 values that contain a colon followed by a space, or other YAML punctuation.
 
 The same file holds the default description, public profile/project links, domain
@@ -22,7 +25,7 @@ uses it. Keep `url` and `baseurl` unchanged unless moving the site.
 
 | What to edit | Single source |
 | --- | --- |
-| Site name, tagline, default description and public links | `_config.yml` |
+| Site name, tagline, title separator, default description and public links | `_config.yml` |
 | About text and analytical project overview | `index.md` |
 | Research project title, detailed summary and full text | `research/<project>.md` |
 | Research card order and short teaser copy | `_data/research.yml` |
